@@ -1,0 +1,242 @@
+<div class="card shadow-sm p-4 mb-4">
+  <h2 class="h4 mb-3">Formulario de inscripción</h2>
+
+  <!-- Alerta de éxito -->
+  @if (mostrarAlerta) {
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      ¡Inscripción realizada correctamente!
+      <button type="button" class="btn-close" (click)="mostrarAlerta = false"></button>
+    </div>
+  }
+
+  <!-- Barra de progreso (ampliación) -->
+  <div class="mb-3">
+    <div class="d-flex justify-content-between small text-muted mb-1">
+      <span>Progreso del formulario</span>
+      <span>{{ progreso }}%</span>
+    </div>
+    <div class="progress" style="height: 8px">
+      <div
+        class="progress-bar bg-success"
+        role="progressbar"
+        [style.width.%]="progreso"
+        [attr.aria-valuenow]="progreso"
+        aria-valuemin="0"
+        aria-valuemax="100"
+      ></div>
+    </div>
+  </div>
+
+  <form [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+    <div class="row g-3">
+      <!-- Nombre -->
+      <div class="col-12 col-md-6">
+        <label for="nombre" class="form-label">Nombre *</label>
+        <input
+          id="nombre"
+          type="text"
+          class="form-control"
+          formControlName="nombre"
+          [class.is-invalid]="esInvalido('nombre')"
+          [class.is-valid]="esValido('nombre')"
+        />
+        @if (esInvalido('nombre')) {
+          <div class="invalid-feedback">
+            El nombre es obligatorio y debe tener al menos 2 caracteres.
+          </div>
+        }
+      </div>
+
+      <!-- Apellidos -->
+      <div class="col-12 col-md-6">
+        <label for="apellidos" class="form-label">Apellidos *</label>
+        <input
+          id="apellidos"
+          type="text"
+          class="form-control"
+          formControlName="apellidos"
+          [class.is-invalid]="esInvalido('apellidos')"
+          [class.is-valid]="esValido('apellidos')"
+        />
+        @if (esInvalido('apellidos')) {
+          <div class="invalid-feedback">
+            Los apellidos son obligatorios y deben tener al menos 2 caracteres.
+          </div>
+        }
+      </div>
+
+      <!-- DNI -->
+      <div class="col-12 col-md-4">
+        <label for="dni" class="form-label">DNI *</label>
+        <input
+          id="dni"
+          type="text"
+          class="form-control text-uppercase"
+          formControlName="dni"
+          placeholder="12345678Z"
+          maxlength="9"
+          [class.is-invalid]="esInvalido('dni')"
+          [class.is-valid]="esValido('dni')"
+        />
+        @if (esInvalido('dni')) {
+          <div class="invalid-feedback">Introduce un DNI válido de 8 números y letra correcta.</div>
+        }
+      </div>
+
+      <!-- Correo -->
+      <div class="col-12 col-md-4">
+        <label for="correo" class="form-label">Correo electrónico *</label>
+        <input
+          id="correo"
+          type="email"
+          class="form-control"
+          formControlName="correo"
+          [class.is-invalid]="esInvalido('correo')"
+          [class.is-valid]="esValido('correo')"
+        />
+        @if (esInvalido('correo')) {
+          <div class="invalid-feedback">Introduce un correo electrónico válido.</div>
+        }
+      </div>
+
+      <!-- Teléfono -->
+      <div class="col-12 col-md-4">
+        <label for="telefono" class="form-label">Teléfono *</label>
+        <input
+          id="telefono"
+          type="tel"
+          class="form-control"
+          formControlName="telefono"
+          placeholder="600123456"
+          maxlength="9"
+          [class.is-invalid]="esInvalido('telefono')"
+          [class.is-valid]="esValido('telefono')"
+        />
+        @if (esInvalido('telefono')) {
+          <div class="invalid-feedback">
+            El teléfono debe tener exactamente 9 dígitos numéricos.
+          </div>
+        }
+      </div>
+
+      <!-- Fecha de nacimiento -->
+      <div class="col-12 col-md-4">
+        <label for="fechaNacimiento" class="form-label">Fecha de nacimiento *</label>
+        <input
+          id="fechaNacimiento"
+          type="date"
+          class="form-control"
+          formControlName="fechaNacimiento"
+          [class.is-invalid]="esInvalido('fechaNacimiento')"
+          [class.is-valid]="esValido('fechaNacimiento')"
+        />
+        @if (esInvalido('fechaNacimiento')) {
+          <div class="invalid-feedback">Debes ser mayor de 16 años para inscribirte.</div>
+        }
+      </div>
+
+      <!-- Curso -->
+      <div class="col-12 col-md-4">
+        <label for="curso" class="form-label">Curso *</label>
+        <select
+          id="curso"
+          class="form-select"
+          formControlName="curso"
+          [class.is-invalid]="esInvalido('curso')"
+          [class.is-valid]="esValido('curso')"
+        >
+          <option value="">Selecciona un curso...</option>
+          @for (curso of cursos; track curso) {
+            <option [value]="curso">{{ curso }}</option>
+          }
+        </select>
+        @if (esInvalido('curso')) {
+          <div class="invalid-feedback">Selecciona un curso.</div>
+        }
+      </div>
+
+      <!-- Modalidad -->
+      <div class="col-12 col-md-4">
+        <label class="form-label d-block">Modalidad *</label>
+        <div class="form-check form-check-inline">
+          <input
+            id="presencial"
+            class="form-check-input"
+            type="radio"
+            value="presencial"
+            formControlName="modalidad"
+          />
+          <label class="form-check-label" for="presencial">Presencial</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input
+            id="online"
+            class="form-check-input"
+            type="radio"
+            value="online"
+            formControlName="modalidad"
+          />
+          <label class="form-check-label" for="online">Online</label>
+        </div>
+        @if (esInvalido('modalidad')) {
+          <div class="text-danger small">Selecciona una modalidad.</div>
+        }
+      </div>
+
+      <!-- Condiciones -->
+      <div class="col-12">
+        <div class="form-check">
+          <input
+            id="condiciones"
+            class="form-check-input"
+            type="checkbox"
+            formControlName="condiciones"
+            [class.is-invalid]="esInvalido('condiciones')"
+          />
+          <label class="form-check-label" for="condiciones">
+            Acepto las condiciones del curso y el tratamiento de mis datos *
+          </label>
+          @if (esInvalido('condiciones')) {
+            <div class="invalid-feedback">Debes aceptar las condiciones para continuar.</div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <button type="submit" class="btn btn-primary" [disabled]="formulario.invalid">
+        Enviar inscripción
+      </button>
+    </div>
+  </form>
+</div>
+
+<!-- Modal de resumen (controlado manualmente desde Angular) -->
+@if (mostrarModal && ultimaInscripcion) {
+  <div class="modal fade show d-block" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Resumen de inscripción</h5>
+          <button type="button" class="btn-close" (click)="cerrarModal()"></button>
+        </div>
+        <div class="modal-body">
+          <p>
+            <strong>Nombre:</strong> {{ ultimaInscripcion.nombre }}
+            {{ ultimaInscripcion.apellidos }}
+          </p>
+          <p><strong>DNI:</strong> {{ ultimaInscripcion.dni }}</p>
+          <p><strong>Correo:</strong> {{ ultimaInscripcion.correo }}</p>
+          <p><strong>Teléfono:</strong> {{ ultimaInscripcion.telefono }}</p>
+          <p><strong>Fecha de nacimiento:</strong> {{ ultimaInscripcion.fechaNacimiento }}</p>
+          <p><strong>Curso:</strong> {{ ultimaInscripcion.curso }}</p>
+          <p class="mb-0"><strong>Modalidad:</strong> {{ ultimaInscripcion.modalidad }}</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="cerrarModal()">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop fade show"></div>
+}
